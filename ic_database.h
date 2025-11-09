@@ -364,6 +364,7 @@ const UnitDefinition PROGMEM units_7432[] = {
 const char icName_7447[] PROGMEM = "7447";
 const char icDesc_7447[] PROGMEM = "BCD TO 7-SEG DEC";
 const char unitName_7447_U1[] PROGMEM = "Decoder";
+
 const PinFunction PROGMEM pinFunc_7447[16] = {
   IC_INPUT,  // 1: B (BCD Input B)
   IC_INPUT,  // 2: C (BCD Input C)
@@ -383,49 +384,33 @@ const PinFunction PROGMEM pinFunc_7447[16] = {
   IC_VCC     // 16: VCC
 };
 const uint16_t Y_MASK_7447 = (1U << 8) | (1U << 9) | (1U << 10) | (1U << 11) | (1U << 12) | (1U << 13) | (1U << 14);
-#define BCD_A (1U << 6)  // Pin 7
-#define BCD_B (1U << 0)  // Pin 1
-#define BCD_C (1U << 1)  // Pin 2
-#define BCD_D (1U << 5)  // Pin 6
-#define nLT   (1U << 2)  // Pin 3
-#define nBI   (1U << 3)  // Pin 4
-#define nRBI  (1U << 4)  // Pin 5
-#define NORMAL_OP (nLT | nBI | nRBI)  // All control pins high (inactive)
-#define S_a (1U << 12) // Pin 13
-#define S_b (1U << 11) // Pin 12
-#define S_c (1U << 10) // Pin 11
-#define S_d (1U << 9)  // Pin 10
-#define S_e (1U << 8)  // Pin 9
-#define S_f (1U << 14) // Pin 15
-#define S_g (1U << 13) // Pin 14
-
-// Define expected output values (Y_MASK with active segments masked out)
-const uint16_t VAL_0 = Y_MASK_7447 & ~(S_a | S_b | S_c | S_d | S_e | S_f);       // g=OFF
-const uint16_t VAL_1 = Y_MASK_7447 & ~(S_b | S_c);                               // a,d,e,f,g=OFF
-const uint16_t VAL_2 = Y_MASK_7447 & ~(S_a | S_b | S_d | S_e | S_g);             // c,f=OFF
-const uint16_t VAL_3 = Y_MASK_7447 & ~(S_a | S_b | S_c | S_d | S_g);             // e,f=OFF
-const uint16_t VAL_4 = Y_MASK_7447 & ~(S_b | S_c | S_f | S_g);                   // a,d,e=OFF
-const uint16_t VAL_5 = Y_MASK_7447 & ~(S_a | S_c | S_d | S_f | S_g);             // b,e=OFF
-const uint16_t VAL_6 = Y_MASK_7447 & ~(S_c | S_d | S_e | S_f | S_g);             // a,b=OFF
-const uint16_t VAL_7 = Y_MASK_7447 & ~(S_a | S_b | S_c);                         // d,e,f,g=OFF
-const uint16_t VAL_8 = Y_MASK_7447 & ~(S_a | S_b | S_c | S_d | S_e | S_f | S_g); // all ON
-const uint16_t VAL_9 = Y_MASK_7447 & ~(S_a | S_b | S_c | S_f | S_g);             // d,e=OFF
+const uint16_t VAL_0 = Y_MASK_7447 & ~((1U << 12) | (1U << 11) | (1U << 10) | (1U << 9) | (1U << 8) | (1U << 14));        // g=OFF
+const uint16_t VAL_1 = Y_MASK_7447 & ~((1U << 11) | (1U << 10));                                                          // a,d,e,f,g=OFF
+const uint16_t VAL_2 = Y_MASK_7447 & ~((1U << 12) | (1U << 11) | (1U << 9) | (1U << 8) | (1U << 13));                    // c,f=OFF
+const uint16_t VAL_3 = Y_MASK_7447 & ~((1U << 12) | (1U << 11) | (1U << 10) | (1U << 9) | (1U << 13));                   // e,f=OFF
+const uint16_t VAL_4 = Y_MASK_7447 & ~((1U << 11) | (1U << 10) | (1U << 14) | (1U << 13));                               // a,d,e=OFF
+const uint16_t VAL_5 = Y_MASK_7447 & ~((1U << 12) | (1U << 10) | (1U << 9) | (1U << 14) | (1U << 13));                   // b,e=OFF
+const uint16_t VAL_6 = Y_MASK_7447 & ~((1U << 10) | (1U << 9) | (1U << 8) | (1U << 14) | (1U << 13));                    // a,b=OFF
+const uint16_t VAL_7 = Y_MASK_7447 & ~((1U << 12) | (1U << 11) | (1U << 10));                                            // d,e,f,g=OFF
+const uint16_t VAL_8 = Y_MASK_7447 & ~((1U << 12) | (1U << 11) | (1U << 10) | (1U << 9) | (1U << 8) | (1U << 14) | (1U << 13)); // all ON
+const uint16_t VAL_9 = Y_MASK_7447 & ~((1U << 12) | (1U << 11) | (1U << 10) | (1U << 14) | (1U << 13));                  // d,e=OFF
 const TestVector PROGMEM testVec_7447_U1[] = {
-  // Test BCD Inputs (0-9) with control pins in normal operating mode
-  { NORMAL_OP | 0, VAL_0 },                                 // BCD 0
-  { NORMAL_OP | BCD_A, VAL_1 },                             // BCD 1
-  { NORMAL_OP | BCD_B, VAL_2 },                             // BCD 2
-  { NORMAL_OP | BCD_A | BCD_B, VAL_3 },                     // BCD 3
-  { NORMAL_OP | BCD_C, VAL_4 },                             // BCD 4
-  { NORMAL_OP | BCD_A | BCD_C, VAL_5 },                     // BCD 5
-  { NORMAL_OP | BCD_B | BCD_C, VAL_6 },                     // BCD 6
-  { NORMAL_OP | BCD_A | BCD_B | BCD_C, VAL_7 },             // BCD 7
-  { NORMAL_OP | BCD_D, VAL_8 },                             // BCD 8
-  { NORMAL_OP | BCD_A | BCD_D, VAL_9 }                      // BCD 9
+  // Normal operation (nLT, nBI, nRBI all HIGH = inactive)
+  { (1U << 2) | (1U << 3) | (1U << 4) | 0, VAL_0 },                                                // 0
+  { (1U << 2) | (1U << 3) | (1U << 4) | (1U << 6), VAL_1 },                                        // 1
+  { (1U << 2) | (1U << 3) | (1U << 4) | (1U << 0), VAL_2 },                                        // 2
+  { (1U << 2) | (1U << 3) | (1U << 4) | (1U << 6) | (1U << 0), VAL_3 },                            // 3
+  { (1U << 2) | (1U << 3) | (1U << 4) | (1U << 1), VAL_4 },                                        // 4
+  { (1U << 2) | (1U << 3) | (1U << 4) | (1U << 6) | (1U << 1), VAL_5 },                            // 5
+  { (1U << 2) | (1U << 3) | (1U << 4) | (1U << 0) | (1U << 1), VAL_6 },                            // 6
+  { (1U << 2) | (1U << 3) | (1U << 4) | (1U << 6) | (1U << 0) | (1U << 1), VAL_7 },                // 7
+  { (1U << 2) | (1U << 3) | (1U << 4) | (1U << 5), VAL_8 },                                        // 8
+  { (1U << 2) | (1U << 3) | (1U << 4) | (1U << 6) | (1U << 5), VAL_9 }                             // 9
 };
 const UnitDefinition PROGMEM units_7447[] = {
   { unitName_7447_U1, Y_MASK_7447, NUM_ELEMENTS(testVec_7447_U1), testVec_7447_U1 }
 };
+
 
 
 
@@ -459,7 +444,7 @@ const UnitDefinition PROGMEM units_7474[] = {
 
 // ===== 7476 (Dual J-K Flip-Flop w/ Preset & Clear) =====
 const char icName_7476[] PROGMEM = "7476";
-const char icDesc_7476[] PROGMEM = "DUAL JK-FF";
+const char icDesc_7476[] PROGMEM = "Dual J-K Flip-Flop w/ Preset & Clear";
 const char unitName_7476_FF1[] PROGMEM = "FlipFlop 1";
 const char unitName_7476_FF2[] PROGMEM = "FlipFlop 2";
 const PinFunction PROGMEM pinFunc_7476[16] = {
@@ -481,32 +466,62 @@ const PinFunction PROGMEM pinFunc_7476[16] = {
   IC_INPUT   // 16: 1K
 };
 const TestVector PROGMEM testVec_7476_FF1[] = {
-  { (1U << 1), (1U << 13) }, // /PRE=H, /CLR=L
-  { (1U << 2), (1U << 14) }, // /PRE=L, /CLR=H
-  { (1U << 1) | (1U << 2), (1U << 14) }, // CLK=L, Hold old state
-  { (1U << 0) | (1U << 1) | (1U << 2), (1U << 14) }, // CLK=H, No change
-  { (1U << 1) | (1U << 2) | (1U << 15), (1U << 14) }, // CLK=L, Hold old state
-  { (1U << 0) | (1U << 1) | (1U << 2) | (1U << 15), (1U << 13) }, // CLK=H, Q->L
-  { (1U << 1) | (1U << 2) | (1U << 3), (1U << 13) }, // CLK=L, Hold old state
-  { (1U << 0) | (1U << 1) | (1U << 2) | (1U << 3), (1U << 14) }, // CLK=H, Q->H
-  { (1U << 1) | (1U << 2) | (1U << 3) | (1U << 15), (1U << 14) }, // CLK=L, Hold
-  { (1U << 0) | (1U << 1) | (1U << 2) | (1U << 3) | (1U << 15), (1U << 13) }, // CLK=H, Q->L
-  { (1U << 1) | (1U << 2) | (1U << 3) | (1U << 15), (1U << 13) }, // CLK=L, Hold
-  { (1U << 0) | (1U << 1) | (1U << 2) | (1U << 3) | (1U << 15), (1U << 14) } // CLK=H, Q->H
+  // --- Test 1: Asynchronous Set ---
+  { (1U << 2), (1U << 14) }, // /PRE=L, /CLR=H -> Asynchronous Set (Q=H)
+
+  // --- Test 2: Asynchronous Clear ---
+  { (1U << 1), (1U << 13) }, // /PRE=H, /CLR=L -> Asynchronous Clear (Q=L)
+
+  // --- Test 3: J=0, K=0 (HOLD) ---
+  // (State: Q=L)
+  { (1U << 0) | (1U << 1) | (1U << 2), (1U << 13) }, // Setup: J=0, K=0, CLK=H -> Hold (Q remains L)
+  { (1U << 1) | (1U << 2), (1U << 13) }, // Trigger: J=0, K=0, CLK=H->L -> HOLD. (Q was L, stays L)
+
+  // --- Test 4: J=1, K=0 (SET) ---
+  // (State: Q=L)
+  { (1U << 0) | (1U << 1) | (1U << 2) | (1U << 15), (1U << 13) }, // Setup: J=1, K=0, CLK=H -> Hold (Q remains L)
+  { (1U << 1) | (1U << 2) | (1U << 15), (1U << 14) }, // Trigger: J=1, K=0, CLK=H->L -> SET (Q -> H).
+
+  // --- Test 5: J=1, K=1 (TOGGLE) ---
+  // (State: Q=H)
+  { (1U << 0) | (1U << 1) | (1U << 2) | (1U << 3) | (1U << 15), (1U << 14) }, // Setup: J=1, K=1, CLK=H -> Hold (Q remains H)
+  { (1U << 1) | (1U << 2) | (1U << 3) | (1U << 15), (1U << 13) }, // Trigger: J=1, K=1, CLK=H->L -> TOGGLE (Q -> L).
+
+  // --- Test 6: J=1, K=1 (TOGGLE again) ---
+  // (State: Q=L)
+  { (1U << 0) | (1U << 1) | (1U << 2) | (1U << 3) | (1U << 15), (1U << 13) }, // Setup: J=1, K=1, CLK=H -> Hold (Q remains L)
+  { (1U << 1) | (1U << 2) | (1U << 3) | (1U << 15), (1U << 14) } // Trigger: J=1, K=1, CLK=H->L -> TOGGLE (Q -> H).
 };
 const TestVector PROGMEM testVec_7476_FF2[] = {
-  { (1U << 6), (1U << 9) }, // /PRE=H, /CLR=L
-  { (1U << 7), (1U << 10) }, // /PRE=L, /CLR=H
-  { (1U << 6) | (1U << 7), (1U << 10) }, // CLK=L, Hold old state
-  { (1U << 5) | (1U << 6) | (1U << 7), (1U << 10) }, // CLK=H, No change
-  { (1U << 6) | (1U << 7) | (1U << 11), (1U << 10) }, // CLK=L, Hold old state
-  { (1U << 5) | (1U << 6) | (1U << 7) | (1U << 11), (1U << 9) }, // CLK=H, Q->L
-  { (1U << 6) | (1U << 7) | (1U << 8), (1U << 9) }, // CLK=L, Hold old state
-  { (1U << 5) | (1U << 6) | (1U << 7) | (1U << 8), (1U << 10) }, // CLK=H, Q->H
-  { (1U << 6) | (1U << 7) | (1U << 8) | (1U << 11), (1U << 10) }, // CLK=L, Hold
-  { (1U << 5) | (1U << 6) | (1U << 7) | (1U << 8) | (1U << 11), (1U << 9) }, // CLK=H, Q->L
-  { (1U << 6) | (1U << 7) | (1U << 8) | (1U << 11), (1U << 9) }, // CLK=L, Hold
-  { (1U << 5) | (1U << 6) | (1U << 7) | (1U << 8) | (1U << 11), (1U << 10) } // CLK=H, Q->H
+  // Assumes:
+  // CLK = (1U << 5) [Bit PRESENT = HIGH, Bit ABSENT = LOW]
+  // ...other pins...
+
+  // --- Test 1: Asynchronous Set ---
+  { (1U << 7), (1U << 10) }, // /PRE=L, /CLR=H -> Asynchronous Set (Q=H)
+
+  // --- Test 2: Asynchronous Clear ---
+  { (1U << 6), (1U << 9) }, // /PRE=H, /CLR=L -> Asynchronous Clear (Q=L)
+
+  // --- Test 3: J=0, K=0 (HOLD) ---
+  // (State: Q=L)
+  { (1U << 5) | (1U << 6) | (1U << 7), (1U << 9) }, // Setup: J=0, K=0, CLK=H -> Hold (Q remains L)
+  { (1U << 6) | (1U << 7), (1U << 9) }, // Trigger: J=0, K=0, CLK=H->L -> HOLD. (Q was L, stays L)
+
+  // --- Test 4: J=1, K=0 (SET) ---
+  // (State: Q=L)
+  { (1U << 5) | (1U << 6) | (1U << 7) | (1U << 11), (1U << 9) }, // Setup: J=1, K=0, CLK=H -> Hold (Q remains L)
+  { (1U << 6) | (1U << 7) | (1U << 11), (1U << 10) }, // Trigger: J=1, K=0, CLK=H->L -> SET (Q -> H).
+
+  // --- Test 5: J=1, K=1 (TOGGLE) ---
+  // (State: Q=H)
+  { (1U << 5) | (1U << 6) | (1U << 7) | (1U << 8) | (1U << 11), (1U << 10) }, // Setup: J=1, K=1, CLK=H -> Hold (Q remains H)
+  { (1U << 6) | (1U << 7) | (1U << 8) | (1U << 11), (1U << 9) }, // Trigger: J=1, K=1, CLK=H->L -> TOGGLE (Q -> L).
+
+  // --- Test 6: J=1, K=1 (TOGGLE again) ---
+  // (State: Q=L)
+  { (1U << 5) | (1U << 6) | (1U << 7) | (1U << 8) | (1U << 11), (1U << 9) }, // Setup: J=1, K=1, CLK=H -> Hold (Q remains L)
+  { (1U << 6) | (1U << 7) | (1U << 8) | (1U << 11), (1U << 10) } // Trigger: J=1, K=1, CLK=H->L -> TOGGLE (Q -> H).
 };
 const UnitDefinition PROGMEM units_7476[] = {
   { unitName_7476_FF1, (1U << 13) | (1U << 14), 12, testVec_7476_FF1 },
@@ -884,50 +899,37 @@ const PinFunction PROGMEM pinFunc_74283[16] = {
   IC_INPUT,  // 15: B3
   IC_VCC     // 16: VCC
 };
-const uint16_t Y_MASK_74283 = (1U<<0) | (1U<<3) | (1U<<8) | (1U<<9) | (1U<<12);
-#define A1 (1U<<4)
-#define A2 (1U<<2)
-#define A3 (1U<<13)
-#define A4 (1U<<11)
-#define B1 (1U<<5)
-#define B2 (1U<<1)
-#define B3 (1U<<14)
-#define B4 (1U<<10)
-#define C0 (1U<<6)
-
-// Output Bit Masks (0-based index)
-#define S1 (1U<<3)
-#define S2 (1U<<0)
-#define S3 (1U<<12)
-#define S4 (1U<<9)
-#define C4 (1U<<8)
-
+const uint16_t Y_MASK_74283 = (1U << 0) | (1U << 3) | (1U << 8) | (1U << 9) | (1U << 12);
 const TestVector PROGMEM testVec_74283_U1[] = {
   // Test 1: 0 + 0, C0=0. Result = 0
   { 0, 0 },
 
   // Test 2: 0 + 0, C0=1. Result = 1 (S1)
-  { C0, S1 },
+  { (1U << 6), (1U << 3) },
 
   // Test 3: 1 (A1) + 1 (B1), C0=0. Result = 2 (S2)
-  { A1 | B1, S2 },
+  { (1U << 4) | (1U << 5), (1U << 0) },
 
   // Test 4: 15 (A) + 0 (B), C0=0. Result = 15 (S1|S2|S3|S4)
-  { (A1 | A2 | A3 | A4), (S1 | S2 | S3 | S4) },
+  { (1U << 4) | (1U << 2) | (1U << 13) | (1U << 11),
+    (1U << 3) | (1U << 0) | (1U << 12) | (1U << 9) },
 
   // Test 5: 15 (A) + 1 (B1), C0=0. Result = 16 (C4)
-  { (A1 | A2 | A3 | A4) | B1, C4 },
+  { (1U << 4) | (1U << 2) | (1U << 13) | (1U << 11) | (1U << 5),
+    (1U << 8) },
 
   // Test 6: 9 (A=1001) + 5 (B=0101), C0=1. Result = 15 (S1|S2|S3|S4)
-  { (A1 | A4) | (B1 | B3) | C0, (S1 | S2 | S3 | S4) },
+  { (1U << 4) | (1U << 11) | (1U << 5) | (1U << 14) | (1U << 6),
+    (1U << 3) | (1U << 0) | (1U << 12) | (1U << 9) },
 
   // Test 7: 10 (A=1010) + 10 (B=1010), C0=0. Result = 20 (C4 | S3)
-  { (A2 | A4) | (B2 | B4), (S3 | C4) }
+  { (1U << 2) | (1U << 11) | (1U << 1) | (1U << 10),
+    (1U << 12) | (1U << 8) }
 };
-
 const UnitDefinition PROGMEM units_74283[] = {
   { unitName_74283_U1, Y_MASK_74283, NUM_ELEMENTS(testVec_74283_U1), testVec_74283_U1 }
 };
+
 
 
 
