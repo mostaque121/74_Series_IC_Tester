@@ -38,7 +38,7 @@ inline void configurePins(const IC_Definition* icDef_progmem, const int* chipPin
         break;
 
       case IC_OUTPUT:
-        pinMode(arduinoPin, INPUT);  // IC output → Arduino reads
+        pinMode(arduinoPin, INPUT_PULLUP);  // IC output → Arduino reads
         break;
 
       case IC_VCC:

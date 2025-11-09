@@ -39,7 +39,7 @@ typedef struct {
 
 // ===== 7400 (Quad 2-Input NAND Gate) =====
 const char icName_7400[] PROGMEM = "7400";
-const char icDesc_7400[] PROGMEM = "Quad 2-Input NAND Gate";
+const char icDesc_7400[] PROGMEM = "QUAD 2-IN NAND";
 const char unitName_7400_G1[] PROGMEM = "Gate 1";
 const char unitName_7400_G2[] PROGMEM = "Gate 2";
 const char unitName_7400_G3[] PROGMEM = "Gate 3";
@@ -92,9 +92,10 @@ const UnitDefinition PROGMEM units_7400[] = {
 };
 
 
+
 // ===== 7402 (Quad 2-Input NOR Gate) =====
 const char icName_7402[] PROGMEM = "7402";
-const char icDesc_7402[] PROGMEM = "Quad 2-Input NOR Gate";
+const char icDesc_7402[] PROGMEM = "QUAD 2-IN NOR";
 const char unitName_7402_G1[] PROGMEM = "Gate 1";
 const char unitName_7402_G2[] PROGMEM = "Gate 2";
 const char unitName_7402_G3[] PROGMEM = "Gate 3";
@@ -151,7 +152,7 @@ const UnitDefinition PROGMEM units_7402[] = {
 
 // ===== 7404 (Hex Inverter) =====
 const char icName_7404[] PROGMEM = "7404";
-const char icDesc_7404[] PROGMEM = "Hex Inverter";
+const char icDesc_7404[] PROGMEM = "HEX INVERTER";
 const char unitName_7404_G1[] PROGMEM = "Gate 1";
 const char unitName_7404_G2[] PROGMEM = "Gate 2";
 const char unitName_7404_G3[] PROGMEM = "Gate 3";
@@ -200,7 +201,7 @@ const UnitDefinition PROGMEM units_7404[] = {
 
 // ===== 7408 (Quad 2-Input AND Gate) =====
 const char icName_7408[] PROGMEM = "7408";
-const char icDesc_7408[] PROGMEM = "Quad 2-Input AND Gate";
+const char icDesc_7408[] PROGMEM = "QUAD 2-IN AND";
 const char unitName_7408_G1[] PROGMEM = "Gate 1";
 const char unitName_7408_G2[] PROGMEM = "Gate 2";
 const char unitName_7408_G3[] PROGMEM = "Gate 3";
@@ -256,7 +257,7 @@ const UnitDefinition PROGMEM units_7408[] = {
 
 // ===== 7411 (Triple 3-Input AND Gate) =====
 const char icName_7411[] PROGMEM = "7411";
-const char icDesc_7411[] PROGMEM = "Triple 3-Input AND Gate";
+const char icDesc_7411[] PROGMEM = "TRIPLE 3-IN AND";
 const char unitName_7411_G1[] PROGMEM = "Gate 1";
 const char unitName_7411_G2[] PROGMEM = "Gate 2";
 const char unitName_7411_G3[] PROGMEM = "Gate 3";
@@ -317,7 +318,7 @@ const UnitDefinition PROGMEM units_7411[] = {
 
 // ===== 7432 (Quad 2-Input OR Gate) =====
 const char icName_7432[] PROGMEM = "7432";
-const char icDesc_7432[] PROGMEM = "Quad 2-Input OR Gate";
+const char icDesc_7432[] PROGMEM = "QUAD 2-IN OR";
 const char unitName_7432_G1[] PROGMEM = "Gate 1";
 const char unitName_7432_G2[] PROGMEM = "Gate 2";
 const char unitName_7432_G3[] PROGMEM = "Gate 3";
@@ -361,7 +362,7 @@ const UnitDefinition PROGMEM units_7432[] = {
 
 // ===== 7447 (BCD to 7-Segment Decoder) =====
 const char icName_7447[] PROGMEM = "7447";
-const char icDesc_7447[] PROGMEM = "BCD to 7-Segment Decoder";
+const char icDesc_7447[] PROGMEM = "BCD TO 7-SEG DEC";
 const char unitName_7447_U1[] PROGMEM = "Decoder";
 const PinFunction PROGMEM pinFunc_7447[16] = {
   IC_INPUT,  // 1: B (BCD Input B)
@@ -405,14 +406,11 @@ const uint16_t VAL_2 = Y_MASK_7447 & ~(S_a | S_b | S_d | S_e | S_g);            
 const uint16_t VAL_3 = Y_MASK_7447 & ~(S_a | S_b | S_c | S_d | S_g);             // e,f=OFF
 const uint16_t VAL_4 = Y_MASK_7447 & ~(S_b | S_c | S_f | S_g);                   // a,d,e=OFF
 const uint16_t VAL_5 = Y_MASK_7447 & ~(S_a | S_c | S_d | S_f | S_g);             // b,e=OFF
-const uint16_t VAL_6 = Y_MASK_7447 & ~(S_a | S_c | S_d | S_e | S_f | S_g);       // b=OFF
+const uint16_t VAL_6 = Y_MASK_7447 & ~(S_c | S_d | S_e | S_f | S_g);             // a,b=OFF
 const uint16_t VAL_7 = Y_MASK_7447 & ~(S_a | S_b | S_c);                         // d,e,f,g=OFF
 const uint16_t VAL_8 = Y_MASK_7447 & ~(S_a | S_b | S_c | S_d | S_e | S_f | S_g); // all ON
-const uint16_t VAL_9 = Y_MASK_7447 & ~(S_a | S_b | S_c | S_d | S_f | S_g);       // e=OFF
-
+const uint16_t VAL_9 = Y_MASK_7447 & ~(S_a | S_b | S_c | S_f | S_g);             // d,e=OFF
 const TestVector PROGMEM testVec_7447_U1[] = {
-
-
   // Test BCD Inputs (0-9) with control pins in normal operating mode
   { NORMAL_OP | 0, VAL_0 },                                 // BCD 0
   { NORMAL_OP | BCD_A, VAL_1 },                             // BCD 1
@@ -425,7 +423,6 @@ const TestVector PROGMEM testVec_7447_U1[] = {
   { NORMAL_OP | BCD_D, VAL_8 },                             // BCD 8
   { NORMAL_OP | BCD_A | BCD_D, VAL_9 }                      // BCD 9
 };
-
 const UnitDefinition PROGMEM units_7447[] = {
   { unitName_7447_U1, Y_MASK_7447, NUM_ELEMENTS(testVec_7447_U1), testVec_7447_U1 }
 };
@@ -436,7 +433,7 @@ const UnitDefinition PROGMEM units_7447[] = {
 
 // ===== 7474 (Dual D-FlipFlop) =====
 const char icName_7474[] PROGMEM = "7474";
-const char icDesc_7474[] PROGMEM = "Dual D-FlipFlop";
+const char icDesc_7474[] PROGMEM = "DUAL D-FF";
 const char unitName_7474_FF1[] PROGMEM = "FlipFlop 1";
 const char unitName_7474_FF2[] PROGMEM = "FlipFlop 2";
 const PinFunction PROGMEM pinFunc_7474[] = {
@@ -459,9 +456,10 @@ const UnitDefinition PROGMEM units_7474[] = {
 };
 
 
+
 // ===== 7476 (Dual J-K Flip-Flop w/ Preset & Clear) =====
 const char icName_7476[] PROGMEM = "7476";
-const char icDesc_7476[] PROGMEM = "Dual J-K Flip-Flop w/ Preset & Clear";
+const char icDesc_7476[] PROGMEM = "DUAL JK-FF";
 const char unitName_7476_FF1[] PROGMEM = "FlipFlop 1";
 const char unitName_7476_FF2[] PROGMEM = "FlipFlop 2";
 const PinFunction PROGMEM pinFunc_7476[16] = {
@@ -519,7 +517,7 @@ const UnitDefinition PROGMEM units_7476[] = {
 
 // ===== 7485 (4-bit Magnitude Comparator) =====
 const char icName_7485[] PROGMEM = "7485";
-const char icDesc_7485[] PROGMEM = "4-bit Comparator";
+const char icDesc_7485[] PROGMEM = "4-BIT COMPARATOR";
 const char unitName_7485[] PROGMEM = "Comparator";
 const PinFunction PROGMEM pinFunc_7485[] = {
   IC_INPUT, // B3
@@ -568,7 +566,7 @@ const UnitDefinition PROGMEM units_7485[] = {
 
 // ===== 7486 (Quad 2-Input XOR Gate) =====
 const char icName_7486[] PROGMEM = "7486";
-const char icDesc_7486[] PROGMEM = "Quad 2-Input XOR Gate";
+const char icDesc_7486[] PROGMEM = "QUAD 2-IN XOR";
 const char unitName_7486_G1[] PROGMEM = "Gate 1";
 const char unitName_7486_G2[] PROGMEM = "Gate 2";
 const char unitName_7486_G3[] PROGMEM = "Gate 3";
@@ -624,7 +622,7 @@ const UnitDefinition PROGMEM units_7486[] = {
 
 // ===== 74138 (3-to-8 Line Decoder) =====
 const char icName_74138[] PROGMEM = "74138";
-const char icDesc_74138[] PROGMEM = "3-to-8 Line Decoder";
+const char icDesc_74138[] PROGMEM = "3 TO 8 DECODER";
 const char unitName_74138_U1[] PROGMEM = "Decoder";
 const PinFunction PROGMEM pinFunc_74138[16] = {
   IC_INPUT,  // A
@@ -667,7 +665,7 @@ const UnitDefinition PROGMEM units_74138[] = {
 
 // ===== 74139 (Dual 2-to-4 Line Decoder) =====
 const char icName_74139[] PROGMEM = "74139";
-const char icDesc_74139[] PROGMEM = "Dual 2-to-4 Line Decoder";
+const char icDesc_74139[] PROGMEM = "DUAL 2 TO 4 DEC";
 const char unitName_74139_DecA[] PROGMEM = "Decoder A";
 const char unitName_74139_DecB[] PROGMEM = "Decoder B";
 const PinFunction PROGMEM pinFunc_74139[16] = {
@@ -725,7 +723,7 @@ const UnitDefinition PROGMEM units_74139[] = {
 
 // ===== 74153 (Dual 4-to-1 Line Multiplexer) =====
 const char icName_74153[] PROGMEM = "74153";
-const char icDesc_74153[] PROGMEM = "Dual 4-to-1 Line Multiplexer";
+const char icDesc_74153[] PROGMEM = "DUAL 4 TO 1 MUX";
 const char unitName_74153_MuxA[] PROGMEM = "Mux A";
 const char unitName_74153_MuxB[] PROGMEM = "Mux B";
 const PinFunction PROGMEM pinFunc_74153[16] = {
@@ -788,7 +786,7 @@ const UnitDefinition PROGMEM units_74153[] = {
 
 // ===== 74194 (4-bit universal shift register) =====
 const char icName_74194[] PROGMEM = "74194";
-const char icDesc_74194[] PROGMEM = "4-bit universal shift register";
+const char icDesc_74194[] PROGMEM = "4-BIT SHIFT REG";
 const char unitName_74194_U1[] PROGMEM = "Register";
 const PinFunction PROGMEM pinFunc_74194[16] = {
   IC_INPUT,  // 1: /CLR (Clear, Active LOW)
@@ -866,7 +864,7 @@ const UnitDefinition PROGMEM units_74194[] = {
 
 // ===== 74283 (4-bit Binary Full Adder) =====
 const char icName_74283[] PROGMEM = "74283";
-const char icDesc_74283[] PROGMEM = "4-bit Binary Full Adder";
+const char icDesc_74283[] PROGMEM = "4-BIT FULL ADDER";
 const char unitName_74283_U1[] PROGMEM = "Adder";
 const PinFunction PROGMEM pinFunc_74283[16] = {
   IC_OUTPUT, // 1: S2 (Sum 2)
